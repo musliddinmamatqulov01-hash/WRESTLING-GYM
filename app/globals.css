@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+:root {
+  /* Override Tailwind Zinc & Slate colors for Light Mode */
+  --color-zinc-50: #09090b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #4b5563; /* Slate-600 for beautiful secondary text */
+  --color-zinc-500: #374151; /* Slate-750 for secondary text */
+  --color-zinc-600: #1f2937;
+  --color-zinc-700: #111827;
+  --color-zinc-800: #e2e8f0; /* Slate-200 for borders */
+  --color-zinc-850: #e2e8f0;
+  --color-zinc-900: #f1f5f9; /* Slate-100 for light gray backgrounds */
+  --color-zinc-950: #ffffff; /* White for base card/container backgrounds */
+
+  --color-slate-50: #09090b;
+  --color-slate-100: #18181b;
+  --color-slate-200: #27272a;
+  --color-slate-300: #3f3f46;
+  --color-slate-400: #4b5563;
+  --color-slate-500: #374151;
+  --color-slate-600: #1f2937;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #ffffff;
+
+  --background: radial-gradient(circle at 10% 20%, rgba(101, 163, 13, 0.04) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%), #f8fafc;
+  --foreground: #0f172a; /* Rich dark slate */
+  --primary: #4d7c0f; /* Deep, readable lime green */
+  --primary-hover: #3f6212;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --card-glow: rgba(77, 124, 15, 0.04);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(15, 23, 42, 0.06);
+  --input-bg: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(15, 23, 42, 0.06);
+  --text-muted: #475569; /* Slate-600 */
+  --table-hover: rgba(15, 23, 42, 0.015);
+  --glow-shadow: rgba(77, 124, 15, 0.06);
+  --shadow-main: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.02);
+}
+
+.dark {
+  /* Restore original Zinc & Slate colors for Dark Mode */
+  --color-zinc-50: #fafafa;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-850: #1f1f23;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  --background: radial-gradient(circle at 10% 20%, rgba(163, 230, 53, 0.02) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(5, 150, 105, 0.01) 0%, transparent 40%), #09090b;
+  --foreground: #fafafa;
+  --primary: #a3e635; /* Bright neon lime green */
+  --primary-hover: #84cc16;
+  --glass-bg: rgba(24, 24, 27, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-glow: rgba(163, 230, 53, 0.08);
+  --card-bg: rgba(30, 30, 36, 0.45);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --input-bg: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --text-muted: #a1a1aa; /* Zinc-400 */
+  --table-hover: rgba(255, 255, 255, 0.04);
+  --glow-shadow: rgba(163, 230, 53, 0.15);
+  --shadow-main: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+body {
+  background: var(--background);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Styles */
+.glass-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-main);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-main);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px -10px var(--glow-shadow), var(--shadow-main);
+  }
+}
+
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--foreground);
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.2);
+}
+
+/* 3D Isometric Gym Map Styles */
+.isometric-viewport {
+  perspective: 1200px;
+  perspective-origin: 50% 30%;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: radial-gradient(circle at 50% 50%, var(--glass-bg), var(--background));
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.02);
+}
+
+.dark .isometric-viewport {
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.3);
+}
+
+.isometric-scene {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotateX(60deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  width: 500px;
+  height: 500px;
+}
+
+/* Gym Zones on Map */
+.gym-floor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--glass-bg);
+  border: 4px solid var(--primary);
+  box-shadow: 0 0 45px rgba(0,0,0,0.05), inset 0 0 60px rgba(0,0,0,0.05);
+  transform-style: preserve-3d;
+}
+
+.dark .gym-floor {
+  box-shadow: 0 0 40px var(--glass-shadow), inset 0 0 60px var(--glass-shadow);
+}
+
+.gym-zone {
+  position: absolute;
+  border: 2px dashed var(--text-muted);
+  background: var(--input-bg);
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (hover: hover) {
+  .gym-zone:hover {
+    background: rgba(163, 230, 53, 0.12);
+    border-color: var(--primary);
+    transform: translateZ(10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  }
+}
+
+.dark .gym-floor {
+  box-shadow: 0 0 40px var(--glass-shadow), inset 0 0 60px var(--glass-shadow);
+}
+
+.gym-zone-label {
+  transform: rotateZ(45deg) rotateX(-30deg) translateZ(15px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  color: var(--foreground);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  pointer-events: none;
+  text-align: center;
+}
+
+.dark .gym-zone-label {
+  text-shadow: 0 2px 4px var(--glass-shadow);
+}
+
+@media (hover: hover) {
+  .gym-zone:hover .gym-zone-label {
+    color: var(--primary);
+    transform: rotateZ(45deg) rotateX(-30deg) translateZ(25px) scale(1.05);
+  }
+}
+
+/* 3D Props/Cubes in Gym */
+.prop-3d {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.cube-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--glass-border);
+}
+
+.cube-face-front  { transform: rotateY(0deg) translateZ(var(--cube-depth, 10px)); background: var(--glass-bg); }
+.cube-face-back   { transform: rotateY(180deg) translateZ(var(--cube-depth, 10px)); background: var(--glass-bg); }
+.cube-face-left   { transform: rotateY(-90deg) translateZ(var(--cube-width, 10px)); background: var(--glass-bg); }
+.cube-face-right  { transform: rotateY(90deg) translateZ(var(--cube-width, 10px)); background: var(--glass-bg); }
+.cube-face-top    { transform: rotateX(90deg) translateZ(var(--cube-height, 10px)); background: var(--primary); }
+.cube-face-bottom { transform: rotateX(-90deg) translateZ(var(--cube-height, 10px)); background: var(--background); }
+
+/* Glowing effects */
+.glow-effect {
+  box-shadow: 0 0 20px 0 var(--glow-shadow);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px var(--glow-shadow);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
